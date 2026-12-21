@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carvima — software developer in Valencia</title>
+  <meta name="description" content="Carvima — software developer in Valencia, Spain. C# / .NET, Windows desktop, local-first AI and automation. Author of Carvis, CarviGym and LeakCheck.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">carvima<span>_</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="carvis/index.html">Carvis</a>
+        <a href="https://github.com/carvima07eng-dot">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-banner">
+          <img src="assets/banner.svg" width="1280" height="320" alt="Carvima — software developer in Valencia, Spain. Windows systems, local AI and automation, with a terminal panel listing the stack.">
+        </div>
+        <p class="overline">Software developer · Valencia, Spain</p>
+        <h1 id="hero-title">I build software that runs on your own machine.</h1>
+        <p class="lead">
+          I am <strong>Carvima</strong>. Most of my code is <strong>C# / .NET</strong>: Windows desktop
+          applications, local-first AI and automation tooling. I care about the parts a user actually feels —
+          fast startup, clear errors, and actions that ask before they act.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="carvis/index.html">See Carvis <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/carvima07eng-dot">All repositories</a>
+          <a class="btn" href="https://github.com/carvima07eng-dot/Carvis/releases/latest">Download Carvis 1.1.0</a>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title">Selected projects</h2>
+          <p>Public repositories I have designed, written and shipped. Each one has its own documentation, licence and tests.</p>
+        </div>
+
+        <article class="card featured" aria-labelledby="carvis-title">
+          <div class="featured-grid">
+            <div>
+              <h3 id="carvis-title">Carvis <span class="tag">Featured · v1.1.0</span></h3>
+              <p>
+                A local AI assistant for Windows: press <strong>Alt+Space</strong> anywhere, ask a question, and it
+                answers with a model served locally by Ollama. No account, no API key, no request leaving the PC.
+                It can also open apps, run commands and touch files — always asking first, with risk levels, a path
+                policy and an undoable action journal. Answers about your documents cite the file and page.
+              </p>
+              <ul class="chips" aria-label="Carvis stack">
+                <li>C# · .NET 8</li>
+                <li>Avalonia UI</li>
+                <li>Ollama</li>
+                <li>SQLite + FTS5</li>
+                <li>Velopack</li>
+                <li>MIT</li>
+              </ul>
+              <div class="actions">
+                <a class="btn primary" href="carvis/index.html">Case study <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn" href="https://github.com/carvima07eng-dot/Carvis">Repository</a>
+                <a class="btn" href="https://github.com/carvima07eng-dot/Carvis/releases/latest">Release v1.1.0</a>
+              </div>
+            </div>
+            <figure class="featured-shot">
+              <img src="https://raw.githubusercontent.com/carvima07eng-dot/Carvis/main/docs/screenshot.png" width="820" height="512" loading="lazy" alt="Carvis main window running on Windows 11, with the assistant ready for a question.">
+              <figcaption>Carvis on Windows 11 — v1.1.0</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <div class="grid">
+          <article class="card">
+            <h3>CarviGym <span class="tag">v4.0 · MIT</span></h3>
+            <p>
+              Strength-training platform with a 3D anatomical exercise engine in Flutter, AI mesocycle planning and a
+              B2B operating system for gyms and coaches. Runs on Windows (embedded Spring Boot server and Java 21),
+              Android and Web.
+            </p>
+            <ul class="chips" aria-label="CarviGym stack">
+              <li>Flutter 3</li>
+              <li>Spring Boot 3.2</li>
+              <li>PostgreSQL 16</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/carvima07eng-dot/CarviGym">Repository</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>LeakCheck <span class="tag">v1.0.0 · MIT</span></h3>
+            <p>
+              Offline command-line scanner that finds credentials and personal data before they reach a repository:
+              14 rules, entropy filtering for placeholders, checksum-validated DNI/NIE and IBAN, and redacted output.
+              Exit code 1 on findings makes it CI-ready.
+            </p>
+            <ul class="chips" aria-label="LeakCheck stack">
+              <li>C# · .NET 8</li>
+              <li>CLI</li>
+              <li>xUnit</li>
+              <li>GitHub Actions</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/carvima07eng-dot/LeakCheck">Repository</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>odoo-techparts-lab <span class="tag">MIT</span></h3>
+            <p>
+              Reproducible Docker lab for an ERP practice project: Odoo 19 Community on PostgreSQL 16, role-based
+              access design, and a backup-and-restore runbook. A sanitized rebuild — no secrets, no dumps, no real data.
+            </p>
+            <ul class="chips" aria-label="odoo-techparts-lab stack">
+              <li>Odoo 19</li>
+              <li>PostgreSQL</li>
+              <li>Docker Compose</li>
+              <li>Bash</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/carvima07eng-dot/odoo-techparts-lab">Repository</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>alzira-ui-redesign <span class="tag">MIT</span></h3>
+            <p>
+              UI/UX case study: heuristic audit of a city council website with WCAG 2.1 contrast analysis, plus
+              editable HTML/CSS wireframes for desktop, tablet and mobile and a 12-page technical report.
+            </p>
+            <ul class="chips" aria-label="alzira-ui-redesign stack">
+              <li>HTML · CSS</li>
+              <li>WCAG 2.1</li>
+              <li>Wireframes</li>
+              <li>UX research</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/carvima07eng-dot/alzira-ui-redesign">Repository</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack" aria-labelledby="stack-title">
+        <div class="section-head">
+          <h2 id="stack-title">What I work with</h2>
+          <p>Tools I use on real projects, not a wish list.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Languages</h3>
+            <ul class="chips" aria-label="Languages">
+              <li>C#</li>
+              <li>C++</li>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>JavaScript</li>
+              <li>Bash</li>
+              <li>PowerShell</li>
+              <li>Dart</li>
+              <li>Java</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Frameworks &amp; libraries</h3>
+            <ul class="chips" aria-label="Frameworks and libraries">
+              <li>.NET 8</li>
+              <li>Avalonia UI</li>
+              <li>Ollama</li>
+              <li>SQLite vec + FTS5</li>
+              <li>Flutter 3</li>
+              <li>Spring Boot</li>
+              <li>xUnit</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tools</h3>
+            <ul class="chips" aria-label="Development tools">
+              <li>Git</li>
+              <li>GitHub Actions</li>
+              <li>Docker</li>
+              <li>Linux</li>
+              <li>NuGet</li>
+              <li>Velopack</li>
+              <li>Odoo</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="section-head">
+          <h2 id="about-title">About</h2>
+        </div>
+        <div class="prose">
+          <p>
+            I have been programming for about three years, most of it on Windows desktop applications, local AI and
+            automation tooling. I speak Spanish natively and English fluently, and I have 3–4 hours a day for a team,
+            a freelance project or an open-source collaboration.
+          </p>
+          <p>
+            I like software that stays on the machine it was installed on: no account to create, no telemetry, no
+            subscription. That idea runs through Carvis and LeakCheck, and it is what I want to keep building —
+            including going deeper into C++ and the native Windows APIs underneath the desktop applications I write.
+          </p>
+          <p>
+            Every project here has a public repository with tests and continuous integration. No invented metrics, no
+            inflated experience: what is listed is what can be opened, cloned and run.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="section-head">
+          <h2 id="contact-title">Contact</h2>
+          <p>Open to international opportunities, freelance work and open-source collaboration.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li><strong>Location</strong> — Valencia, Spain (CET / CEST, UTC+1 / UTC+2)</li>
+            <li><strong>Languages</strong> — Spanish (native) · English (fluent)</li>
+            <li><strong>Availability</strong> — 3–4 hours per day</li>
+            <li><strong>Channel</strong> — GitHub is the only place to reach me: <a href="https://github.com/carvima07eng-dot">@carvima07eng-dot</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Carvima · Built with plain HTML and CSS, hosted on GitHub Pages.</span>
+      <span><a href="https://github.com/carvima07eng-dot">github.com/carvima07eng-dot</a></span>
+    </div>
+  </footer>
+</body>
+</html>

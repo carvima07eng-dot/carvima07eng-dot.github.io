@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="bnTitle bnDesc">
+  <title id="bnTitle">Carvima — Software Developer, Valencia, Spain</title>
+  <desc id="bnDesc">Dark technical banner. On the left, the overline SOFTWARE DEVELOPER · VALENCIA, ES, the wordmark CARVIMA, the tagline Windows systems · Local AI · Automation and the stack line C# / .NET · C++ · Python · EN / ES. On the right, a terminal panel showing the commands whoami, stack and focus with their answers.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060A12"/>
+      <stop offset="0.55" stop-color="#080E18"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+
+    <radialGradient id="haloBlue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2F81F7" stop-opacity="0.20"/>
+      <stop offset="0.55" stop-color="#2F81F7" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#2F81F7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="haloCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.13"/>
+      <stop offset="0.55" stop-color="#22D3EE" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#EDF3FA"/>
+      <stop offset="1" stop-color="#BBD5F3"/>
+    </linearGradient>
+
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F81F7" stop-opacity="0"/>
+      <stop offset="0.32" stop-color="#2F81F7" stop-opacity="0.85"/>
+      <stop offset="0.62" stop-color="#22D3EE" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F81F7"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F1A2E"/>
+      <stop offset="1" stop-color="#0A101C"/>
+    </linearGradient>
+
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9BD8FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9BD8FF" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#9BD8FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.05" fill="#1B2A41"/>
+    </pattern>
+
+    <clipPath id="frame">
+      <rect x="0" y="0" width="1280" height="320"/>
+    </clipPath>
+
+    <style><![CDATA[
+      .m { font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+      .overline { font-size: 13px; letter-spacing: 5px; fill: #22D3EE; }
+      .word { font-size: 100px; font-weight: 700; letter-spacing: 3px; fill: url(#word); }
+      .tagline { font-size: 21px; letter-spacing: 0.3px; fill: #C9D1D9; }
+      .meta { font-size: 13px; letter-spacing: 3.2px; fill: #8B949E; }
+      .term { font-size: 13.5px; letter-spacing: 0.2px; }
+      .prompt { fill: #22D3EE; }
+      .out { fill: #E6EDF3; }
+      .muted { fill: #C9D1D9; }
+      .winlabel { font-size: 9px; letter-spacing: 2px; fill: #8B949E; }
+
+      .pulse { animation: pulse 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.35; }
+        50%      { opacity: 1; }
+      }
+
+      .sheen { animation: sheen 15s ease-in-out infinite; }
+      @keyframes sheen {
+        0%        { transform: translateX(-320px); }
+        45%, 100% { transform: translateX(1420px); }
+      }
+
+      .halo { animation: halo 14s ease-in-out infinite; }
+      @keyframes halo {
+        0%, 100% { opacity: 0.75; }
+        50%      { opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .sheen, .halo { animation: none; }
+        .pulse { opacity: 1; }
+        .sheen { display: none; }
+        .halo { opacity: 0.9; }
+      }
+    ]]></style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#dots)" opacity="0.45"/>
+
+  <g class="halo">
+    <ellipse cx="238" cy="118" rx="430" ry="265" fill="url(#haloBlue)"/>
+    <ellipse cx="1032" cy="248" rx="365" ry="225" fill="url(#haloCyan)"/>
+  </g>
+
+  <!-- Edge rules -->
+  <rect x="0" y="0" width="1280" height="1.5" fill="url(#rule)"/>
+  <rect x="0" y="318.5" width="1280" height="1.5" fill="url(#rule)"/>
+
+  <!-- Left block -->
+  <rect x="64" y="73.5" width="14" height="1.5" fill="url(#accent)" opacity="0.95"/>
+  <text class="m overline" x="88" y="78">SOFTWARE DEVELOPER &#183; VALENCIA, ES</text>
+
+  <text class="m word" x="64" y="174">CARVIMA</text>
+
+  <text class="m tagline" x="64" y="212">Windows systems &#183; Local AI &#183; Automation</text>
+
+  <text class="m meta" x="64" y="248">C# / .NET &#183; C++ &#183; PYTHON &#183; EN / ES</text>
+
+  <!-- Background circuit trace -->
+  <g>
+    <path d="M64 291 H196 L212 278 H344" fill="none" stroke="#24374F" stroke-width="1"/>
+    <circle cx="196" cy="291" r="2.2" fill="#2F81F7" opacity="0.75"/>
+    <circle cx="344" cy="278" r="3.1" fill="#22D3EE" class="pulse"/>
+  </g>
+
+  <!-- Terminal panel -->
+  <rect x="784" y="52" width="432" height="216" rx="14" fill="url(#panel)" stroke="#1B2A41" stroke-width="1"/>
+  <path d="M784 66 a14 14 0 0 1 14 -14 h404 a14 14 0 0 1 14 14 v20 h-432 z" fill="#0F1A2E"/>
+  <rect x="784" y="86" width="432" height="1" fill="#1B2A41"/>
+
+  <circle cx="808" cy="69" r="4" fill="#24374F"/>
+  <circle cx="826" cy="69" r="4" fill="#24374F"/>
+  <circle cx="844" cy="69" r="4" fill="#24374F"/>
+
+  <circle cx="1152" cy="69" r="3" fill="#22D3EE" class="pulse"/>
+  <text class="m winlabel" x="1162" y="72.5">LOCAL</text>
+
+  <text class="m term prompt" x="808" y="116">$ whoami</text>
+  <text class="m term out" x="808" y="140">carvima</text>
+  <rect x="867" y="129" width="7" height="14" fill="#22D3EE" opacity="0.8"/>
+
+  <text class="m term prompt" x="808" y="168">$ stack</text>
+  <text class="m term muted" x="808" y="192">C# &#183; .NET &#183; C++ &#183; Python</text>
+
+  <text class="m term prompt" x="808" y="220">$ focus</text>
+  <text class="m term muted" x="808" y="244">local-first AI &amp; automation</text>
+
+  <!-- Soft light sweep -->
+  <g clip-path="url(#frame)">
+    <polygon class="sheen" points="0,0 240,0 200,320 -40,320" fill="url(#sheen)"/>
+  </g>
+</svg>

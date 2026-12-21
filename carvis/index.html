@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carvis — a local AI assistant for Windows | Carvima</title>
+  <meta name="description" content="Carvis is a local-first AI assistant for Windows: Alt+Space from anywhere, Ollama models on your PC, confirmed actions with an undoable journal. C# / .NET 8, MIT, v1.1.0.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">carvima<span>_</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#stack">Stack</a>
+        <a href="../index.html#about">About</a>
+        <a href="index.html" aria-current="page">Carvis</a>
+        <a href="https://github.com/carvima07eng-dot">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero small" aria-labelledby="title">
+        <p class="overline">Case study · C# / .NET 8 · Windows</p>
+        <h1 id="title">Carvis — a local AI assistant for Windows</h1>
+        <p class="lead">
+          Press <strong>Alt+Space</strong> anywhere in Windows, ask a question, and it answers with a model served
+          locally by <strong>Ollama</strong>. No account, no API key, no request leaving the computer. When it acts —
+          opening apps, running commands, touching files — it asks first and can undo.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/carvima07eng-dot/Carvis/releases/latest">Download v1.1.0 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/carvima07eng-dot/Carvis">Repository</a>
+          <a class="btn" href="https://github.com/carvima07eng-dot/Carvis/blob/main/docs/MANUAL.md">User manual (Spanish)</a>
+        </div>
+      </section>
+
+      <figure class="shot">
+        <img src="https://raw.githubusercontent.com/carvima07eng-dot/Carvis/main/docs/screenshot.png" width="1280" height="800" alt="Carvis main window running on Windows 11, with the assistant ready for a question.">
+        <figcaption>Carvis 1.1.0 on Windows 11 — the 1.1.0 release redesigned the main window, settings and first run in light, dark and high-contrast themes.</figcaption>
+      </figure>
+
+      <section aria-labelledby="what">
+        <h2 id="what">What it does</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Talks with you</strong> — streaming answers with formatting and code. History is stored encrypted, and you can use your voice with Whisper and Piper, also local.</li>
+            <li><strong>Searches your notes</strong> — reads PDF, Word, Excel and PowerPoint files and answers citing the file and page each fact comes from.</li>
+            <li><strong>Organises your day</strong> — reminders, timers and routines such as a study mode that opens VS Code and your notes folder, then lowers the volume.</li>
+            <li><strong>Looks at your screen</strong> — capture a region and ask what an error says, or copy its text with OCR. It also handles files, programs, windows, volume and music.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="safety">
+        <h2 id="safety">Actions with a safety net</h2>
+        <div class="prose">
+          <p>
+            Carvis can change things on your PC, but never silently. The assistant classifies each action by risk,
+            checks paths against a policy and writes every change to a journal you can undo. Turning Carvis into a
+            local agent is a design problem, not a model problem:
+          </p>
+          <ul>
+            <li>Anything that changes something is confirmed first. Deleting, shutting down and running scripts always ask.</li>
+            <li>Text that comes from websites or documents is marked as <strong>external origin</strong> and can never give orders.</li>
+            <li>The less mature features — PowerShell, MCP servers, plugins, always-on listening — live in <strong>Settings → Experimental</strong> and ship switched off.</li>
+          </ul>
+          <div class="callout">
+            The installer is not code-signed yet. If Windows SmartScreen warns, choose “More info” → “Run anyway”.
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="release">
+        <h2 id="release">What changed in 1.1.0</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Design system</strong> — one file with colours per theme, 4 px spacing, radii, shadows and five type sizes; Fluent UI icons, Mica or Acrylic backdrop on Windows 11 and the Windows accent colour.</li>
+            <li><strong>Motion with manners</strong> — 150–250 ms animations that respect the Windows “reduce animations” setting.</li>
+            <li><strong>Performance</strong> — startup, time-to-window after Alt+Space (warning above 300 ms), first token and VRAM are logged; the chat model stays loaded and the vision model is unloaded after answering.</li>
+            <li><strong>Reliability</strong> — rotating Serilog log files, a filled-in issue draft after a crash, an 80-sentence evaluation suite by category.</li>
+            <li><strong>Security</strong> — PowerShell blocks the truly dangerous commands, external-origin answers are labelled, and <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/SECURITY.md">SECURITY.md</a> documents the model.</li>
+            <li><strong>Repository</strong> — README in English and Spanish, MIT licence, third-party licence review, issue forms and a release pipeline.</li>
+          </ul>
+          <p>The complete list is in the <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/CHANGELOG.md">changelog</a> and the <a href="https://github.com/carvima07eng-dot/Carvis/releases/tag/v1.1.0">v1.1.0 release notes</a>.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="install">
+        <h2 id="install">Install</h2>
+        <div class="prose">
+          <p>Requires 64-bit Windows 10 or 11 and an NVIDIA GPU with 8 GB of VRAM or more (12 GB recommended). About 7 GB of disk for the models; voice adds 0.5–2 GB and vision 6 GB.</p>
+          <pre><code># 1. Install Ollama (or let the Carvis setup do it with winget)
+winget install Ollama.Ollama
+
+# 2. Download CarvisApp-win-Setup.exe from the latest release and run it
+#    (no administrator rights required), then follow the first-run wizard</code></pre>
+          <p>
+            From source you need the <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 SDK</a>:
+          </p>
+          <pre><code>git clone https://github.com/carvima07eng-dot/Carvis.git
+cd Carvis
+dotnet run --project src/Carvis.App
+dotnet test</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="facts">
+        <h2 id="facts">Project facts</h2>
+        <div class="prose">
+          <table>
+            <caption class="visually-hidden">Carvis facts</caption>
+            <tbody>
+              <tr><th scope="row">Language &amp; runtime</th><td>C# 12 · .NET 8 · Avalonia UI · Windows 10 / 11 x64</td></tr>
+              <tr><th scope="row">Inference</th><td>Ollama, local models · optional local Whisper (speech to text) and Piper (text to speech)</td></tr>
+              <tr><th scope="row">Storage</th><td>SQLite with sqlite-vec and FTS5 · encrypted conversation history</td></tr>
+              <tr><th scope="row">Version</th><td>1.1.0 — installer, portable ZIP and Velopack auto-update packages on the release page</td></tr>
+              <tr><th scope="row">Tests &amp; CI</th><td>280 automated tests (255 + 25) · GitHub Actions CI and Release workflows</td></tr>
+              <tr><th scope="row">Licence</th><td><a href="https://github.com/carvima07eng-dot/Carvis/blob/main/LICENSE">MIT</a> © 2026 Carlos Vidal Marín</td></tr>
+            </tbody>
+          </table>
+          <p>
+            More detail: <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/docs/ARCHITECTURE.md">architecture</a> ·
+            <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/docs/PERFORMANCE.md">performance</a> ·
+            <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/CONTRIBUTING.md">contributing</a> ·
+            <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Carvima · Built with plain HTML and CSS, hosted on GitHub Pages.</span>
+      <span><a href="../index.html">Back to the portfolio</a></span>
+    </div>
+  </footer>
+</body>
+</html>
