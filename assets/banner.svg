@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="bnTitle bnDesc">
   <title id="bnTitle">Carvima — Software Developer, Valencia, Spain</title>
-  <desc id="bnDesc">Dark technical banner. On the left, the overline SOFTWARE DEVELOPER · VALENCIA, ES, the wordmark CARVIMA, the tagline Windows systems · Local AI · Automation and the stack line C# / .NET · C++ · Python · EN / ES. On the right, a terminal panel showing the commands whoami, stack and focus with their answers.</desc>
+  <desc id="bnDesc">Dark technical banner. On the left, the overline SOFTWARE DEVELOPER · VALENCIA, ES, the wordmark CARVIMA, the tagline Windows systems · Desktop software · Automation and the stack line C# / .NET · C++ · Python · EN / ES. On the right, a terminal panel showing the commands whoami, stack and focus with their answers.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -116,7 +116,7 @@
 
   <text class="m word" x="64" y="174">CARVIMA</text>
 
-  <text class="m tagline" x="64" y="212">Windows systems &#183; Local AI &#183; Automation</text>
+  <text class="m tagline" x="64" y="212">Windows systems &#183; Desktop software &#183; Automation</text>
 
   <text class="m meta" x="64" y="248">C# / .NET &#183; C++ &#183; PYTHON &#183; EN / ES</text>
 
@@ -137,7 +137,7 @@
   <circle cx="844" cy="69" r="4" fill="#24374F"/>
 
   <circle cx="1152" cy="69" r="3" fill="#22D3EE" class="pulse"/>
-  <text class="m winlabel" x="1162" y="72.5">LOCAL</text>
+  <text class="m winlabel" x="1162" y="72.5">WIN</text>
 
   <text class="m term prompt" x="808" y="116">$ whoami</text>
   <text class="m term out" x="808" y="140">carvima</text>
@@ -147,7 +147,7 @@
   <text class="m term muted" x="808" y="192">C# &#183; .NET &#183; C++ &#183; Python</text>
 
   <text class="m term prompt" x="808" y="220">$ focus</text>
-  <text class="m term muted" x="808" y="244">local-first AI &amp; automation</text>
+  <text class="m term muted" x="808" y="244">desktop apps &amp; automation</text>
 
   <!-- Soft light sweep -->
   <g clip-path="url(#frame)">
