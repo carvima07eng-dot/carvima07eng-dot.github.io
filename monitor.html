@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Monitor · CSV viewer | Carvima</title>
+<meta name="description" content="Inspect CPU and memory samples from the C++20 System Monitor on Windows and Linux. CSV files are processed locally in your browser.">
+<link rel="stylesheet" href="assets/styles.css?v=2">
+<style>
+main.wrap{max-width:980px;padding-block:2.4rem}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:12px 0} .eyebrow,output,.stat b,.scale{font-family:var(--mono)}.eyebrow{letter-spacing:.13em;color:var(--cyan);font-size:.82rem} .panel{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:clamp(12px,3vw,26px);margin:24px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:16px}.stat b{display:block;color:var(--white);font-size:clamp(1.35rem,4vw,2rem)}.cpu{color:#39deea}.ram{color:#c3a6ff}.scale{display:flex;justify-content:space-between;font-size:.84rem;gap:8px;flex-wrap:wrap}canvas{display:block;width:100%;height:218px}input[type=range]{width:100%;accent-color:var(--cyan);min-height:44px}button,input{font:inherit;max-width:100%}button,input::file-selector-button{border:1px solid #456089;border-radius:8px;color:white;background:#12233d;padding:8px 14px;cursor:pointer;min-height:44px;margin-right:8px}button:hover{background:#1f4577}input:focus-visible,button:focus-visible{outline:3px solid var(--cyan)}#message{font-size:.93rem;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere} .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#detail{display:block;font-size:.9rem;margin-bottom:12px}a{overflow-wrap:anywhere}
+</style></head>
+<body><header class="site-header"><div class="wrap"><a class="brand" href="index.html">carvima<span>_</span></a><nav class="nav" aria-label="Primary"><a href="index.html#projects">Portfolio</a><a href="https://github.com/carvima07eng-dot/system-monitor">Source</a><a href="https://github.com/carvima07eng-dot/system-monitor/actions">Tests</a></nav></div></header>
+<main class="wrap"><div class="eyebrow">C++20 / WINDOWS + LINUX</div><h1>System Monitor</h1><p>Inspect a recording of CPU and memory usage. Move the slider to compare samples or open a CSV from your own machine.</p>
+<noscript>Enable JavaScript for the viewer or <a href="https://github.com/carvima07eng-dot/system-monitor/blob/main/sample.csv">read the recorded samples</a>.</noscript>
+<div class="panel"><div class="stats"><div class="stat cpu">CPU · mean<b id="cpu">—</b></div><div class="stat ram">RAM · mean<b id="ram">—</b></div><div class="stat">Peak CPU<b id="peak">—</b></div><div class="stat">Samples<b id="total">—</b></div></div>
+<canvas id="plot" aria-label="CPU solid line and RAM dashed line. Use the slider below for exact values."></canvas>
+<div class="scale"><span class="cpu">━ CPU</span><span class="ram">┄ RAM</span><span>Usage · 0–100%</span></div>
+<label for="cursor">Inspect sample</label><input id="cursor" type="range" min="0" max="1" value="0"><output id="detail" for="cursor"></output>
+<div class="controls"><button id="demo">Example trace</button><button id="real">Linux recording</button><label for="file">Open CSV</label><input id="file" type="file" accept=".csv,text/csv"></div><p id="message" role="status"></p></div>
+<h2>Record your own data</h2><p>After <a href="https://github.com/carvima07eng-dot/system-monitor#build-and-test">building the CLI</a>, capture one minute of data. Select the resulting file above. The viewer processes up to 86,400 samples locally in your browser.</p>
+<pre><code># Windows · PowerShell
+.\build\Release\monitor.exe 60 | Set-Content -Encoding utf8 session.csv
+
+# Linux
+./build/monitor 60 &gt; session.csv</code></pre>
+<h2>What the numbers mean</h2><p>Each CPU reading uses the difference between two snapshots. If total time advances by 100 ticks and idle time advances by 25, the CPU was busy for 75% of that interval. Memory usage is the share of physical memory unavailable to new workloads. The horizontal axis shows sample order.</p>
+<p><a href="https://github.com/carvima07eng-dot/system-monitor/blob/main/metrics.hpp">Calculation code</a> · <a href="https://github.com/carvima07eng-dot/system-monitor/blob/main/sample.csv">Original Linux samples</a> · <a href="index.html#contact">Contact</a></p></main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const slider = el('cursor'), canvas = el('plot');
+let rows = [], revision = 0;
+function draw(){
+  const w = canvas.clientWidth, h = canvas.clientHeight, d = window.devicePixelRatio || 1;
+  canvas.width = w*d; canvas.height = h*d;
+  const c = canvas.getContext('2d'); c.scale(d,d);
+  const x = i => rows.length === 1 ? w/2 : 36+i*(w-46)/(rows.length-1);
+  const y = v => h-15-v*(h-35)/100;
+  c.font='12px monospace'; c.fillStyle='#b8c5d6';
+  for(let n=0;n<=100;n+=25){c.fillText(n,1,y(n)+4);c.fillStyle='#233149';c.fillRect(36,y(n),w-46,1);c.fillStyle='#b8c5d6'}
+  const i = Number(slider.value), r=rows[i]; c.fillRect(x(i),12,1,h-22);
+  for (const j of [1,2]){
+    c.strokeStyle=c.fillStyle=j===1?'#39deea':'#c3a6ff';c.lineWidth=2;c.setLineDash(j===1?[]:[6,4]);c.beginPath();
+    rows.forEach((v,k)=>c.lineTo(x(k),y(v[j])));c.stroke();c.beginPath();c.arc(x(i),y(r[j]),4,0,Math.PI*2);c.fill();
+  }
+  el('detail').textContent='Sample '+r[0]+' · CPU '+r[1].toFixed(2)+'% · RAM '+r[2].toFixed(2)+'% · '+r[3]+' MiB available';
+}
+function show(data,label){
+  rows=data;slider.max=rows.length-1;slider.value=0;
+  for(const [j,key] of [[1,'cpu'],[2,'ram']])el(key).textContent=(rows.reduce((s,r)=>s+r[j],0)/rows.length).toFixed(2)+'%';
+  el('peak').textContent=rows.reduce((m,r)=>Math.max(m,r[1]),0).toFixed(2)+'%';el('total').textContent=rows.length;
+  el('message').textContent=label;draw();
+}
+function example(){revision++;show([12,14,22,18,16,30,68,81,62,54,30,22,15,12,16,18,40,52,39,26,18,12,10,14].map((v,i)=>[i+1,v,32+Math.floor(i/5)*3,Math.round(16384*(68-Math.floor(i/5)*3)/100)]),'Simulated example for exploring the controls. Select Linux recording for two measured samples.')}
+el('demo').onclick=example;
+el('real').onclick=()=>{revision++;show([[1,17.68,15.99,8373],[2,15.14,15.77,8395]],'Recorded on Linux · sample.csv · two measurements.')};
+el('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;const id=++revision;e.target.value='';
+  try{
+    if(f.size>8388608)throw Error('Use a CSV under 8 MiB.');
+    const lines=(await f.text()).trim().split(/\r?\n/);if(id!==revision)return;
+    if(lines.shift()!=='sample,cpu_pct,ram_pct,available_mib'||!lines.length||lines.length>86400)throw Error('Expected the System Monitor CSV header and 1–86,400 rows.');
+    const data=lines.map((s,i)=>{const a=s.split(','),v=a.map(Number);
+      if(a.length!==4||!a.every(x=>/^\d+(?:\.\d+)?$/.test(x))||v[0]!==i+1||v[1]>100||v[2]>100||!Number.isSafeInteger(v[3]))throw Error('Invalid sample on line '+(i+2)+'.');return v});
+    show(data,'Local file · '+f.name);
+  }catch(err){if(id===revision)el('message').textContent=err.message+' Previous chart retained.'}
+};
+slider.oninput=draw;window.addEventListener('resize',draw);example();
+</script></body></html>
