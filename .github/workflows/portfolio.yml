@@ -1,0 +1,72 @@
+name: Portfolio checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate local destinations, fragments, image labels and JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import subprocess
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = []
+                  self.script = False
+                  self.headings = 0
+
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if 'id' in a:
+                      assert a['id'] not in self.ids, (page, 'duplicate id', a['id'])
+                      self.ids.add(a['id'])
+                  if tag == 'img':
+                      assert 'alt' in a, (page, 'missing alt')
+                  if tag == 'h1':
+                      self.headings += 1
+                  if tag == 'script':
+                      self.script = True
+                  for key in ('href','src'):
+                      if key in a:
+                          self.links.append(a[key])
+
+              def handle_endtag(self, tag):
+                  if tag == 'script':
+                      self.script = False
+
+              def handle_data(self, data):
+                  if self.script:
+                      subprocess.run(['node', '--check'], input=data, text=True, check=True)
+
+          root = Path.cwd()
+          pages = {}
+          for page in root.rglob('*.html'):
+              doc = Page()
+              doc.feed(page.read_text(encoding='utf-8'))
+              doc.close()
+              assert doc.headings == 1, (page, 'expected one h1')
+              pages[page] = doc
+          assert root / 'index.html' in pages
+          for page, doc in pages.items():
+              for link in doc.links:
+                  url = urlsplit(link)
+                  if url.scheme or url.netloc:
+                      continue
+                  path = unquote(url.path)
+                  base = root if path.startswith('/') else page.parent
+                  dest = (base / path.lstrip('/')).resolve() if path else page
+                  if dest.is_dir():
+                      dest = dest / 'index.html'
+                  assert dest.is_relative_to(root) and dest.is_file(), (page, link)
+                  if url.fragment and dest in pages:
+                      assert unquote(url.fragment) in pages[dest].ids, (page, link)
+              print(page.relative_to(root), 'OK')
+          PY
