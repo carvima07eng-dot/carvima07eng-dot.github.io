@@ -69,11 +69,11 @@
           </p>
           <ul>
             <li>Anything that changes something is confirmed first. Deleting, shutting down and running scripts always ask.</li>
-            <li>Text that comes from websites or documents is marked as <strong>external origin</strong> and can never give orders.</li>
+            <li>Text that comes from websites or documents is marked as <strong>external origin</strong> to distinguish it from your instructions.</li>
             <li>The less mature features — PowerShell, MCP servers, plugins, always-on listening — live in <strong>Settings → Experimental</strong> and ship switched off.</li>
           </ul>
           <div class="callout">
-            The installer is not code-signed yet. If Windows SmartScreen warns, choose “More info” → “Run anyway”.
+            The 1.1.0 installer is unsigned. A matching file digest checks integrity, not publisher identity. If Windows warns you or you cannot verify the file, stop and review the source instead.
           </div>
         </div>
       </section>
@@ -100,8 +100,9 @@
           <pre><code># 1. Install the model runtime (or let the Carvis setup do it with winget)
 winget install Ollama.Ollama
 
-# 2. Download CarvisApp-win-Setup.exe from the latest release and run it
-#    (no administrator rights required), then follow the first-run wizard</code></pre>
+# 2. In your downloads folder, verify the installer before opening it
+Get-FileHash .\CarvisApp-win-Setup.exe -Algorithm SHA256
+# Compare with the same asset on GitHub Releases. Stop if the values differ.</code></pre>
           <p>
             From source you need the <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 SDK</a>:
           </p>
