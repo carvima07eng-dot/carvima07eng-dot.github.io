@@ -7,7 +7,7 @@
   <meta name="description" content="Carvis is a desktop AI assistant for Windows: Alt+Space from anywhere, streaming answers and code, confirmed actions with an undoable journal. C# / .NET 8, MIT, v1.1.0.">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,6 +20,7 @@
         <a href="../index.html#stack">Stack</a>
         <a href="../index.html#about">About</a>
         <a href="index.html" aria-current="page">Carvis</a>
+        <a href="../index.html#contact">Contact</a>
         <a href="https://github.com/carvima07eng-dot">GitHub</a>
       </nav>
     </div>
@@ -33,7 +34,7 @@
         <p class="lead">
           Press <strong>Alt+Space</strong> anywhere in Windows, ask a question, and it answers with streaming
           text and code. No account and no API key. When it acts —
-          opening apps, running commands, touching files — it asks first and can undo.
+          opening apps, running commands, touching files — it asks first and supports undo for reversible actions.
         </p>
         <div class="actions">
           <a class="btn primary" href="https://github.com/carvima07eng-dot/Carvis/releases/latest">Download v1.1.0 <span class="arrow" aria-hidden="true">→</span></a>
@@ -63,9 +64,7 @@
         <h2 id="safety">Actions with a safety net</h2>
         <div class="prose">
           <p>
-            Carvis can change things on your PC, but never silently. The assistant classifies each action by risk,
-            checks paths against a policy and writes every change to a journal you can undo. Turning Carvis into an
-            agent that can act on your PC is a design problem, not a model problem:
+            Carvis classifies requests by risk and checks file paths against a policy. The action journal records changes and supports undo for reversible operations.
           </p>
           <ul>
             <li>Anything that changes something is confirmed first. Deleting, shutting down and running scripts always ask.</li>
@@ -86,7 +85,7 @@
             <li><strong>Motion with manners</strong> — 150–250 ms animations that respect the Windows “reduce animations” setting.</li>
             <li><strong>Performance</strong> — startup, time-to-window after Alt+Space (warning above 300 ms), first token and VRAM are logged; the chat model stays loaded and the vision model is unloaded after answering.</li>
             <li><strong>Reliability</strong> — rotating Serilog log files, a filled-in issue draft after a crash, an 80-sentence evaluation suite by category.</li>
-            <li><strong>Security</strong> — PowerShell blocks the truly dangerous commands, external-origin answers are labelled, and <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/SECURITY.md">SECURITY.md</a> documents the model.</li>
+            <li><strong>Security</strong> — PowerShell commands are subject to policy checks, external-origin answers are labelled, and <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/SECURITY.md">SECURITY.md</a> documents the model.</li>
             <li><strong>Repository</strong> — README in English and Spanish, MIT licence, third-party licence review, issue forms and a release pipeline.</li>
           </ul>
           <p>The complete list is in the <a href="https://github.com/carvima07eng-dot/Carvis/blob/main/CHANGELOG.md">changelog</a> and the <a href="https://github.com/carvima07eng-dot/Carvis/releases/tag/v1.1.0">v1.1.0 release notes</a>.</p>
@@ -96,7 +95,7 @@
       <section aria-labelledby="install">
         <h2 id="install">Install</h2>
         <div class="prose">
-          <p>Requires 64-bit Windows 10 or 11 and an NVIDIA GPU with 8 GB of VRAM or more (12 GB recommended). About 7 GB of disk for the models; voice adds 0.5–2 GB and vision 6 GB.</p>
+          <p>Requires 64-bit Windows 10 or 11. An NVIDIA GPU with 8 GB of VRAM or more is recommended for faster inference. About 7 GB of disk for the models; voice adds 0.5–2 GB and vision 6 GB.</p>
           <pre><code># 1. Install the model runtime (or let the Carvis setup do it with winget)
 winget install Ollama.Ollama
 
